@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frigo Iris | Hladnjača Novi Pazar</title>
+  <meta name="description" content="Frigo Iris - hladnjača iz Novog Pazara. Otkup, zamrzavanje i skladištenje malina." />
+  <!-- SSL / HTTPS indikacija -->
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <style>
+    :root{
+      --bg: #f6f7f9;
+      --accent: #d32f2f;
+      --green: #2e7d32;
+      --muted:#6b7280;
+      --card:#fff;
+      --max-width:1100px;
+    }
+    [data-theme="dark"]{
+      --bg:#121212;
+      --accent:#ff5252;
+      --green:#4caf50;
+      --muted:#aaa;
+      --card:#1e1e1e;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#222;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* HEADER / NAV */
+    header.site-header{
+      position:relative;
+      height:80vh;
+      min-height:460px;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('hladnjaca.jpg') center/cover no-repeat;
+      color:#fff;
+    }
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:60;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:1rem;
+      padding:12px 20px;
+      backdrop-filter: blur(6px);
+      background:transparent;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:80px; width:auto}
+
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .nav a{
+      padding:8px 12px;border-radius:8px;text-decoration:none;color:#fff;font-weight:600;background:rgba(0,0,0,0.25)
+    }
+    .nav a:hover{background:rgba(0,0,0,0.45)}
+
+    /* hamburger */
+    .hamburger{display:none;cursor:pointer; width:42px;height:36px; flex-direction:column; justify-content:center; gap:5px}
+    .hamburger span{height:3px;background:#fff;border-radius:3px;display:block;transition:0.2s}
+
+    /* HERO content */
+    .hero-inner{max-width:var(--max-width);margin:0 auto;padding:3.5rem 20px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:calc(80vh - 80px)}
+    .hero-slogan{
+      background:rgba(255,255,255,0.95);
+      color:var(--accent);
+      padding:12px 16px;border-radius:10px;font-weight:700;font-size:1.1rem;box-shadow:0 8px 20px rgba(0,0,0,0.15)
+    }
+    .hero-cta{margin-top:14px;display:flex;gap:12px}
+    .btn{
+      display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;
+      background:var(--green);color:#fff;
+      box-shadow:0 10px 20px rgba(46,125,50,0.14)
+    }
+    .btn.secondary{background:#fff;color:var(--green);border:2px solid rgba(46,125,50,0.06)}
+
+    /* MAIN + cards */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto 60px;
+      padding: 0 20px 60px;
+    }
+
+    section.card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 36px 28px;
+      margin-top: 40px;
+      margin-bottom: 36px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+      position: relative;
+      z-index: 10;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:22px;
+    }
+
+    .service{
+      padding:22px;border-radius:14px;background:#fff;
+      border:1px solid rgba(0,0,0,0.06);text-align:left;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service:hover{ transform:translateY(-6px); box-shadow:0 8px 24px rgba(0,0,0,0.12) }
+    .service h3{ margin:0 0 10px; font-size:1.15rem; color:var(--green) }
+    .service p{ margin:0; color:var(--muted); font-size:0.95rem; line-height:1.5 }
+
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .section-title h2{color:var(--accent);margin:0;font-size:1.45rem}
+    .muted{color:var(--muted)}
+
+    /* STATS */
+    .stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+    .stat{flex:1;min-width:160px;background:linear-gradient(180deg,#fff,#fff);border-radius:10px;padding:18px;text-align:center;border:1px solid rgba(0,0,0,0.04)}
+    .stat .num{font-size:2rem;font-weight:800;color:var(--accent)}
+    .stat p{margin:6px 0 0;color:var(--muted)}
+
+    /* GALLERY */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .gallery-grid img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+
+    /* TEAM */
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+    .team-card{text-align:center;padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+    .team-card img{width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+
+    /* testimonials slider */
+    .testimonials{position:relative}
+    .quote{min-height:120px;padding:18px;font-style:italic;color:#222}
+    .testimonial-controls{display:flex;gap:8px;justify-content:center;margin-top:8px}
+
+    /* FAQ */
+    .faq-item{border-top:1px solid rgba(0,0,0,0.06);padding:12px 0}
+    .faq-question{display:flex;justify-content:space-between;cursor:pointer}
+    .faq-answer{display:none;padding-top:8px;color:var(--muted)}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .contact-info{background:linear-gradient(180deg,#fff,#fff);padding:14px;border-radius:10px;border:1px solid rgba(0,0,0,0.04)}
+    .contact-info p{margin:8px 0}
+
+    /* FOOTER */
+    footer.site-footer{padding:28px;text-align:center;color:#fff;background:#222;border-top:4px solid var(--accent)}
+    .footer-bar{background:#000;color:#aaa;text-align:center;padding:8px;font-size:0.85rem}
+
+    /* modal lightbox */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);display:none;align-items:center;justify-content:center;z-index:120}
+    .modal img{max-width:92%;max-height:86%;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    /* dark mode toggle */
+    #darkModeToggle{position:fixed;bottom:20px;right:20px;padding:10px 14px;border-radius:10px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.2);z-index:130}
+
+    /* back-to-top */
+    #backToTop { position: fixed; bottom: 80px; right: 20px; display: none; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.2); z-index: 140;}
+    #backToTop:hover { background: #b71c1c; }
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .topbar{padding:10px 14px}
+      .brand img{height:60px}
+      .nav{display:none}
+      .hamburger{display:flex}
+      main{margin-top:6px}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .hero-inner{padding:18px}
+      .hero-slogan{font-size:1rem}
+      .stat .num{font-size:1.4rem}
+      .gallery-grid img{height:120px}
+    }
+
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+
+  <div class="topbar" role="navigation" aria-label="Top navigation">
+    <div class="brand">
+      <img src="frigo-iris-logo.png" alt="Frigo Iris logo">
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px">
+      <nav class="nav" id="mainNav" aria-label="Primary">
+        <a href="#onama">O nama</a>
+        <a href="#usluge">Usluge</a>
+        <a href="#statistika">Statistika</a>
+        <a href="#galerija">Galerija</a>
+        <a href="#tim">Tim</a>
+        <a href="#testimonials">Testimonijali</a>
+        <a href="#faq">FAQ</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <div class="hamburger" id="hamburger" aria-label="Meni" aria-expanded="false" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="site-header" role="banner">
+    <div class="hero-inner">
+      <div class="hero-slogan">Srce hladnog lanca iz Novog Pazara</div>
+      <div class="hero-cta">
+        <a class="btn" href="#kontakt">Kontaktiraj nas</a>
+        <a class="btn secondary" href="#onama">Saznaj više</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- O NAMA -->
+    <section id="onama" class="card">
+      <div class="section-title"><h2>O nama</h2></div>
+      <p class="muted">Frigo Iris je hladnjača iz Novog Pazara specijalizovana za otkup, zamrzavanje i skladištenje malina...</p>
+      <p style="margin-top:12px">Osnovani smo sa ciljem da povežemo lokalne proizvođače sa tržištem...</p>
+    </section>
+
+    <!-- USLUGE -->
+    <section id="usluge" class="card">
+      <div class="section-title"><h2>Naše usluge</h2></div>
+      <div class="services">
+        <div class="service"><h3>❄️ Otkup malina</h3><p>Brza obrada uz fer merenje...</p></div>
+        <div class="service"><h3>🥶 Brzo zamrzavanje</h3><p>Industrijsko brzo zamrzavanje...</p></div>
+        <div class="service"><h3>📦 Skladištenje</h3><p>Sigurna skladišta sa praćenjem...</p></div>
+        <div class="service"><h3>🚚 Logistika</h3><p>Organizujemo transport i pripremu...</p></div>
+      </div>
+    </section>
+
+    <!-- STATISTIKA -->
+    <section id="statistika" class="card">
+      <div class="section-title"><h2>Brzi pregled</h2></div>
+      <div class="stats">
+        <div class="stat"><div class="num" data-target="50">0</div><p>kooperanata</p></div>
+        <div class="stat"><div class="num" data-target="1200">0</div><p>tona skladišteno godišnje</p></div>
+        <div class="stat"><div class="num" data-target="15">0</div><p>godina iskustva</p></div>
+      </div>
+    </section>
+
+    <!-- GALERIJA -->
+    <section id="galerija" class="card">
+      <div class="section-title"><h2>Galerija</h2></div>
+      <div class="gallery-grid" id="gallery">
+        <img src="img1.jpg" alt="Hladnjača 1" data-full="img1.jpg">
+        <img src="img2.jpg" alt="Hladnjača 2" data-full="img2.jpg">
+        <img src="img3.jpg" alt="Maline 1" data-full="img3.jpg">
+        <img src="img4.jpg" alt="Maline 2" data-full="img4.jpg">
+        <img src="img5.jpg" alt="Pakovanje" data-full="img5.jpg">
+        <img src="img6.jpg" alt="Tim" data-full="img6.jpg">
+      </div>
+    </section>
+
+    <!-- TIM -->
+    <section id="tim" class="card">
+      <div class="section-title"><h2>Naš tim</h2></div>
+      <div class="team-grid">
+        <div class="team-card"><img src="team1.jpg" alt="Direktor"><strong>Igor Kojcic</strong><div class="muted">Direktor</div></div>
+        <div class="team-card"><img src="team2.jpg" alt="Menadžer"><strong>Adnan Bahovic</strong><div class="muted">Voditelj logistike</div></div>
+        <div class="team-card"><img src="team3.jpg" alt="Tehničar"><strong>Faris Suljovic</strong><div class="muted">Šef smena</div></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="card">
+      <div class="section-title"><h2>Šta kažu kooperanti</h2></div>
+      <div class="testimonials" id="testiSlider">
+        <div class="quote" data-index="0">"Frigo Iris mi uvek isplati tačno i brzo. Preporuka!" — Amir</div>
+        <div class="quote" data-index="1" style="display:none">"Profesionalni i brzi u obradi. Kvalitet usluge odličan." — Slađana</div>
+        <div class="quote" data-index="2" style="display:none">"Saradnja bez problema, podižemo zajedno kvalitet." — Milan</div>
+      </div>
+      <div class="testimonial-controls">
+        <button id="prevTest">◀</button>
+        <button id="nextTest">▶</button>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="card">
+      <div class="section-title"><h2>Česta pitanja</h2></div>
+      <div class="faq">
+        <div class="faq-item"><div class="faq-question"><span>P: Kako ide proces otkupa?</span><span class="plus">+</span></div><div class="faq-answer">Proces uključuje prijem, brzu kontrolu kvaliteta i merenje...</div></div>
+        <div class="faq-item"><div class="faq-question"><span>P: Kako se vrši isplata?</span><span class="plus">+</span></div><div class="faq-answer">Isplata se vrši gotovinski ili putem bankovnog naloga...</div></div>
+        <div class="faq-item"><div class="faq-question"><span>P: Šta doneti za otkup?</span><span class="plus">+</span></div><div class="faq-answer">Lični dokument i eventualna dokumentacija...</div></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="kontakt" class="card">
+      <div class="section-title"><h2>Kontakt</h2></div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p><strong>📍 Adresa:</strong> Postenje, Novi Pazar, Srbija</p>
+          <p><strong>📞 Telefon:</strong> <a href="tel:+381649444322">+381 64 9444 322</a></p>
+          <p><strong>✉ Email:</strong> <a href="mailto:info@frigoiris.rs">info@frigoiris.rs</a></p>
+          <p><strong>⏰ Radno vreme:</strong> 08:00 - 16:00</p>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&destination=43.186167,20.540694" target="_blank">Put do hladnjače</a>
+        </div>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18..." width="100%" height="300" style="border:0;border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    &copy; 2025 Frigo Iris | Sva prava zadržana
+    <div class="footer-bar">Napravio Faris Suljović</div>
+  </footer>
+
+  <!-- MODAL lightbox -->
+  <div class="modal" id="modal">
+    <img src="" alt="Galerija Slika">
+  </div>
+
+  <!-- DARK MODE TOGGLE -->
+  <div id="darkModeToggle">🌙</div>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTop" title="Vratite se na vrh">⬆️</button>
+
+  <script>
+    // HAMBURGER toggle
+    const hamburger=document.getElementById("hamburger");
+    const mainNav=document.getElementById("mainNav");
+    hamburger.addEventListener("click",()=>{mainNav.style.display=(mainNav.style.display==="flex"?"none":"flex")});
+    hamburger.addEventListener("keypress", e=>{if(e.key==="Enter") hamburger.click()});
+
+    // FAQ toggle
+    document.querySelectorAll(".faq-question").forEach(q=>{
+      q.addEventListener("click",()=>{
+        const ans=q.nextElementSibling;
+        ans.style.display=(ans.style.display==="block"?"none":"block");
+        q.querySelector(".plus").textContent=ans.style.display==="block"?"−":"+";
+      });
+    });
+
+    // TESTIMONIALS
+    let currentTest=0;
+    const quotes=document.querySelectorAll("#testiSlider .quote");
+    document.getElementById("prevTest").addEventListener("click",()=>{
+      quotes[currentTest].style.display="none";
+      currentTest=(currentTest-1+quotes.length)%quotes.length;
+      quotes[currentTest].style.display="block";
+    });
+    document.getElementById("nextTest").addEventListener("click",()=>{
+      quotes[currentTest].style.display="none";
+      currentTest=(currentTest+1)%quotes.length;
+      quotes[currentTest].style.display="block";
+    });
+
+    // COUNTERS
+    const counters=document.querySelectorAll(".stat .num");
+    counters.forEach(counter=>{
+      const updateCount=()=>{
+        const target=+counter.getAttribute("data-target");
+        let count=+counter.innerText;
+        const inc=Math.ceil(target/100);
+        if(count<target){counter.innerText=count+inc;setTimeout(updateCount,30)}
+        else counter.innerText=target;
+      };
+      updateCount();
+    });
+
+    // MODAL lightbox
+    const modal=document.getElementById("modal");
+    const modalImg=modal.querySelector("img");
+    document.querySelectorAll(".gallery-grid img").forEach(img=>{
+      img.addEventListener("click",()=>{
+        modal.style.display="flex";
+        modalImg.src=img.dataset.full;
+        modalImg.alt=img.alt;
+      });
+    });
+    modal.addEventListener("click",()=>{modal.style.display="none"});
+
+    // DARK MODE toggle
+    const darkBtn=document.getElementById("darkModeToggle");
+    darkBtn.addEventListener("click",()=>{
+      if(document.documentElement.getAttribute("data-theme")==="dark"){
+        document.documentElement.setAttribute("data-theme","light");
+        darkBtn.textContent="🌙";
+      }else{
+        document.documentElement.setAttribute("data-theme","dark");
+        darkBtn.textContent="☀️";
+      }
+    });
+
+    // BACK TO TOP
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) backToTopBtn.style.display = "block";
+      else backToTopBtn.style.display = "none";
+    });
+    backToTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
